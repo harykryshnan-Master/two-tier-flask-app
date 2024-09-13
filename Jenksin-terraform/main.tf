@@ -1,5 +1,5 @@
 resource "aws_iam_role" "example_role" {
-  name = "Jenkins-terraform"
+  name               = "Jenkins-terraform"
   assume_role_policy = <<EOF
 {
   "Version": "2012-10-17",
@@ -60,8 +60,8 @@ resource "aws_security_group" "Jenkins-sg" {
 
 resource "aws_instance" "web" {
   ami                    = "ami-0522ab6e1ddcc7055"
-  instance_type          = "t2.large"
-  key_name               = "Mumbai-mac"
+  instance_type          = "t3.large"
+  key_name               = "RANJITH_PG_MUM_KEY"
   vpc_security_group_ids = [aws_security_group.Jenkins-sg.id]
   user_data              = templatefile("./script.sh", {})
   iam_instance_profile   = aws_iam_instance_profile.example_profile.name
